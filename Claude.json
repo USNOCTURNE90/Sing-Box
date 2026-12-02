@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "anthropic.ai",
+        "anthropic.com",
+        "claudeusercontent.com"
+      ],
+      "domain_keyword": [
+        "claude"
+      ]
+    }
+  ]
+}
