@@ -3,7 +3,8 @@
   "rules": [
     {
       "domain_suffix": [
-        "asuscomm.com"
+        "asuscomm.com",
+        "lan"
       ]
     }
   ]
