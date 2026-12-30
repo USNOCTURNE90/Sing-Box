@@ -45,9 +45,14 @@ jobs:
                   "IP-CIDR6": "ip_cidr",
                   "IP-ASN": "ip_asn"
               }
+              ports = []
               for l in lines:
                   l = l.strip()
                   if not l or l.startswith("#"):
+                      continue
+                  port = re.fullmatch(r"AND,\(\(PROTOCOL,UDP\),\(DEST-PORT,(\d+)-(\d+)\)\)", l)
+                  if port:
+                      ports.append({"network": ["udp"], "port_range": [":".join(port.groups())]})
                       continue
                   ps = l.split(",")
                   px = ps[0].upper()
@@ -58,7 +63,8 @@ jobs:
                   elif re.match(r"^\d+\.\d+\.\d+\.\d+(/\d+)?$", l):
                       rd["ip_cidr"].append(l if "/" in l else l + "/32")
               act = {k: v for k, v in rd.items() if v}
-              return {"version": 1, "rules": [act]} if act else None
+              rules = ([act] if act else []) + ports
+              return {"version": 1, "rules": rules} if rules else None
 
           temp_dir = Path("/tmp/surge_rules")
           if temp_dir.exists():
