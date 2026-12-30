@@ -3,7 +3,6 @@
   "rules": [
     {
       "domain_suffix": [
-        "DOMAIN-SUFFIX.co",
         "twimg.com",
         "twimg.co",
         "twimg.org",
